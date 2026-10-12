@@ -3,6 +3,7 @@
 //  ReminderRx
 //
 
+import ReminderRxKit
 import SwiftUI
 
 enum Theme {
@@ -22,13 +23,64 @@ enum Theme {
     }
 }
 
-/// A soft brand-tinted wash behind grouped content.
+/// Color themes (Plus). `classic` is the standard look and what everyone without Plus sees.
+enum AppTheme: String, CaseIterable, Identifiable {
+    case classic, ocean, sunset, forest, berry, graphite
+
+    static let storageKey = "appTheme"
+
+    var id: Self { self }
+
+    var title: String {
+        switch self {
+        case .classic: "Classic"
+        case .ocean: "Ocean"
+        case .sunset: "Sunset"
+        case .forest: "Forest"
+        case .berry: "Berry"
+        case .graphite: "Graphite"
+        }
+    }
+
+    var tint: Color {
+        switch self {
+        case .classic: .accentColor
+        case .ocean: .teal
+        case .sunset: .orange
+        case .forest: .green
+        case .berry: .pink
+        case .graphite: .gray
+        }
+    }
+
+    /// The two colors of the wash behind screens.
+    var wash: [Color] {
+        switch self {
+        case .classic: [.accentColor, .purple]
+        case .ocean: [.teal, .blue]
+        case .sunset: [.orange, .pink]
+        case .forest: [.green, .teal]
+        case .berry: [.pink, .purple]
+        case .graphite: [.gray, .gray]
+        }
+    }
+
+    /// The saved theme, or `classic` without Plus.
+    static func current(_ raw: String, isPlus: Bool) -> AppTheme {
+        isPlus ? AppTheme(rawValue: raw) ?? .classic : .classic
+    }
+}
+
+/// A soft theme-tinted wash behind grouped content.
 struct BrandBackground: View {
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.classic.rawValue
+
     var body: some View {
+        let wash = AppTheme.current(themeRaw, isPlus: PlusStatus.isActive).wash
         ZStack(alignment: .top) {
             Color(.systemGroupedBackground)
             LinearGradient(
-                colors: [Color.accentColor.opacity(0.22), Color.purple.opacity(0.10), .clear],
+                colors: [wash[0].opacity(0.22), wash[1].opacity(0.10), .clear],
                 startPoint: .top,
                 endPoint: .bottom
             )

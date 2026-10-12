@@ -30,6 +30,11 @@ struct SettingsView: View {
                     } label: {
                         Label("People", systemImage: "person.2.fill")
                     }
+                    NavigationLink {
+                        AppearanceView()
+                    } label: {
+                        Label("Icon & Theme", systemImage: "paintpalette.fill")
+                    }
                 }
                 notificationsSection
 

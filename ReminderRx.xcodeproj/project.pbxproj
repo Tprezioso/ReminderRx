@@ -48,6 +48,7 @@
 		8B7FFB804179805273F4FE01 /* JournalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */; };
 		C4B3170C594D792F4B8DE9F4 /* HealthMetricsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA64DE70E1879987A7AFA8C5 /* HealthMetricsService.swift */; };
 		09BCA455DB08E827FD044E13 /* EffectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666B53BA6B394C860B26C953 /* EffectsView.swift */; };
+		B71634A638EEDBABB1B49E60 /* AppearanceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A53A73F6686F40E84D197ED8 /* AppearanceView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -138,6 +139,7 @@
 		E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPDFRenderer.swift; sourceTree = "<group>"; };
 		FA64DE70E1879987A7AFA8C5 /* HealthMetricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMetricsService.swift; sourceTree = "<group>"; };
 		666B53BA6B394C860B26C953 /* EffectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsView.swift; sourceTree = "<group>"; };
+		A53A73F6686F40E84D197ED8 /* AppearanceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -368,6 +370,7 @@
 		559F596D3074855200F0EC6E /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				A53A73F6686F40E84D197ED8 /* AppearanceView.swift */,
 				559F596E3074855200F0EC6E /* SettingsView.swift */,
 			);
 			path = Settings;
@@ -589,6 +592,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B71634A638EEDBABB1B49E60 /* AppearanceView.swift in Sources */,
 				09BCA455DB08E827FD044E13 /* EffectsView.swift in Sources */,
 				C4B3170C594D792F4B8DE9F4 /* HealthMetricsService.swift in Sources */,
 				8B7FFB804179805273F4FE01 /* JournalViews.swift in Sources */,
@@ -783,6 +787,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ReminderRx/ReminderRx.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -820,6 +825,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS = YES;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = ReminderRx/ReminderRx.entitlements;
 				CODE_SIGN_STYLE = Automatic;

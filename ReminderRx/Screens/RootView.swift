@@ -13,6 +13,8 @@ struct RootView: View {
     @Query private var people: [Person]
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage(SettingsView.defaultLowSupplyThresholdKey) private var defaultLowSupplyThreshold = 7
+    @AppStorage(AppTheme.storageKey) private var themeRaw = AppTheme.classic.rawValue
+    @Environment(PurchaseManager.self) private var purchases
 
     var body: some View {
         @Bindable var router = router
@@ -29,6 +31,7 @@ struct RootView: View {
             }
         }
         .tabBarMinimizeBehavior(.onScrollDown)
+        .tint(AppTheme.current(themeRaw, isPlus: purchases.isPlus).tint)
         #if DEBUG
         .task {
             router.applyDebugLaunchArguments(medications: medications.sorted { $0.name < $1.name })
