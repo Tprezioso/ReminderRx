@@ -34,6 +34,8 @@ final class AppRouter {
     var isShowingHealthImport = false
 
     #if DEBUG
+    var debugPaywall: PlusFeature?
+
     /// Opens a tab or sheet from launch arguments (`-debugTab history`, `-debugSheet editor`)
     /// so screens can be captured from the command line.
     func applyDebugLaunchArguments(medications: [Medication]) {
@@ -47,6 +49,7 @@ final class AppRouter {
         case "new": editor = .new
         case "editor": editor = medications.first.map(EditorRoute.edit)
         case "settings": isShowingSettings = true
+        case "paywall": debugPaywall = .effects
         default: break
         }
     }

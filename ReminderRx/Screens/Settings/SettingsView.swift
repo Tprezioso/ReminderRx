@@ -12,14 +12,18 @@ struct SettingsView: View {
     static let defaultLowSupplyThresholdKey = "defaultLowSupplyThreshold"
 
     @Environment(NotificationService.self) private var notificationService
+    @Environment(PurchaseManager.self) private var purchases
     @Environment(\.dismiss) private var dismiss
     @AppStorage(ReminderSettings.nudgesEnabledKey, store: SharedStore.defaults) private var nudgesEnabled = true
     @AppStorage(ReminderSettings.refillAlertsEnabledKey, store: SharedStore.defaults) private var refillAlertsEnabled = true
     @AppStorage(Self.defaultLowSupplyThresholdKey) private var defaultLowSupplyThreshold = 7
+    @State private var paywall: PlusFeature?
+    @State private var isManagingSubscription = false
 
     var body: some View {
         NavigationStack {
             Form {
+                plusSection
                 notificationsSection
 
                 Section {
@@ -65,6 +69,41 @@ struct SettingsView: View {
             .onChange(of: nudgesEnabled) { ReminderScheduler.setNeedsReschedule() }
             .onChange(of: refillAlertsEnabled) { ReminderScheduler.setNeedsReschedule() }
             .task { await notificationService.refresh() }
+            .plusPaywall($paywall)
+            .manageSubscriptionsSheet(isPresented: $isManagingSubscription)
+        }
+    }
+
+    private var plusSection: some View {
+        Section {
+            if purchases.isPlus {
+                Label {
+                    LabeledContent("Script Tracker Plus", value: purchases.isLifetime ? "Lifetime" : "Active")
+                } icon: {
+                    Image(systemName: "sparkles").foregroundStyle(.tint)
+                }
+                if !purchases.isLifetime {
+                    Button("Manage Subscription", systemImage: "creditcard") { isManagingSubscription = true }
+                }
+            } else {
+                Button {
+                    paywall = .effects
+                } label: {
+                    Label {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Script Tracker Plus").foregroundStyle(.primary)
+                            Text("Medication Effects, doctor reports, family and more")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "sparkles").foregroundStyle(.tint)
+                    }
+                }
+                Button("Restore Purchases", systemImage: "arrow.clockwise") {
+                    Task { await purchases.restore() }
+                }
+            }
         }
     }
 

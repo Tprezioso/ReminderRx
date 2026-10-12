@@ -30,6 +30,7 @@ struct RootView: View {
         .tabBarMinimizeBehavior(.onScrollDown)
         #if DEBUG
         .task { router.applyDebugLaunchArguments(medications: medications.sorted { $0.name < $1.name }) }
+        .plusPaywall($router.debugPaywall)
         #endif
         .sheet(item: $router.editor) { route in
             MedicationEditorView(model: editorModel(for: route))

@@ -40,6 +40,8 @@
 		559F597F3074871400F0EC6E /* HealthImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F597E3074871400F0EC6E /* HealthImportService.swift */; };
 		559F59813074871400F0EC6E /* HealthImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59803074871400F0EC6E /* HealthImportView.swift */; };
 		559F59A1307490A100F0EC6E /* ScreenshotSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59A0307490A100F0EC6E /* ScreenshotSeeder.swift */; };
+		8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */; };
+		407A33D14716FF7BD8A4A057 /* PlusPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9AD14453CBF36594377062 /* PlusPaywallView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -121,6 +123,9 @@
 		559F597E3074871400F0EC6E /* HealthImportService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportService.swift; sourceTree = "<group>"; };
 		559F59803074871400F0EC6E /* HealthImportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthImportView.swift; sourceTree = "<group>"; };
 		559F59A0307490A100F0EC6E /* ScreenshotSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotSeeder.swift; sourceTree = "<group>"; };
+		0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
+		583BB249D3AD91CD4B7AE772 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
+		7D9AD14453CBF36594377062 /* PlusPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlusPaywallView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -202,6 +207,7 @@
 		551573E0273B5D490048F779 /* ReminderRx */ = {
 			isa = PBXGroup;
 			children = (
+				07724F2120FF9DDFB22E24D9 /* Store */,
 				559F58DE30747E4F00F0EC6E /* ReminderRx.entitlements */,
 				551573E1273B5D490048F779 /* ReminderRxApp.swift */,
 				551573E5273B5D4A0048F779 /* Assets.xcassets */,
@@ -267,6 +273,7 @@
 		559F59563074844E00F0EC6E /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				E1340A43B2E01C3C79002961 /* Plus */,
 				559F59593074844E00F0EC6E /* Today */,
 				559F5962307484C200F0EC6E /* Editor */,
 				559F5967307484D200F0EC6E /* Medications */,
@@ -329,6 +336,23 @@
 				559F59713074855200F0EC6E /* OnboardingView.swift */,
 			);
 			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		07724F2120FF9DDFB22E24D9 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				583BB249D3AD91CD4B7AE772 /* Products.storekit */,
+				0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		E1340A43B2E01C3C79002961 /* Plus */ = {
+			isa = PBXGroup;
+			children = (
+				7D9AD14453CBF36594377062 /* PlusPaywallView.swift */,
+			);
+			path = Plus;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -515,6 +539,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				407A33D14716FF7BD8A4A057 /* PlusPaywallView.swift in Sources */,
+				8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */,
 				559F596F3074855200F0EC6E /* SettingsView.swift in Sources */,
 				559F59743074855200F0EC6E /* RootView.swift in Sources */,
 				559F59813074871400F0EC6E /* HealthImportView.swift in Sources */,

@@ -14,6 +14,7 @@ struct ReminderRxApp: App {
     @UIApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @Environment(\.scenePhase) private var scenePhase
     @State private var notificationService = NotificationService()
+    @State private var purchases = PurchaseManager.shared
     private let container = SharedStore.container
 
     init() {
@@ -28,6 +29,8 @@ struct ReminderRxApp: App {
             RootView()
                 .environment(AppRouter.shared)
                 .environment(notificationService)
+                .environment(purchases)
+                .task { await purchases.start() }
                 .fontDesign(.rounded)
         }
         .modelContainer(container)

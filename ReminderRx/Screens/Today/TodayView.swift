@@ -10,9 +10,12 @@ import SwiftUI
 struct TodayView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(AppRouter.self) private var router
+    @Environment(PurchaseManager.self) private var purchases
     @Query(sort: \Medication.name) private var medications: [Medication]
     @Query private var logs: [DoseLog]
     @AppStorage("dismissedMissedBannerDay") private var dismissedMissedBannerDay = ""
+    @AppStorage("didShowPlusStreakCard") private var didShowPlusStreakCard = false
+    @State private var paywall: PlusFeature?
     @State private var isCelebrating = false
     @State private var backdatingEntry: DoseEntry?
 
@@ -49,6 +52,7 @@ struct TodayView: View {
                     actions.markTaken(entry.medication, scheduledDate: entry.dose.scheduledDate, at: date)
                 }
             }
+            .plusPaywall($paywall)
         }
     }
 
@@ -91,6 +95,7 @@ struct TodayView: View {
             }
 
             banners(now: now)
+            plusStreakCard(streak: streak)
 
             ForEach(DayPeriod.allCases) { period in
                 let periodEntries = entries.filter { DayPeriod($0.dose.scheduledDate) == period }
@@ -158,6 +163,33 @@ struct TodayView: View {
                     router.editor = .edit(entry.medication)
                 }
             }
+    }
+
+    /// A one-time, dismissible mention of Plus after a week-long streak. It never interrupts
+    /// logging: it's a row in the list, not a sheet.
+    @ViewBuilder
+    private func plusStreakCard(streak: Int) -> some View {
+        if streak >= 7, !purchases.isPlus, !didShowPlusStreakCard {
+            Section {
+                BannerRow(
+                    symbolName: "sparkles",
+                    color: .purple,
+                    title: "\(streak) days in a row!",
+                    message: "See which times of day work best for you with Plus insights."
+                ) {
+                    HStack {
+                        Button("Learn More") { paywall = .insights }
+                            .buttonStyle(.glass)
+                        Button("Dismiss", systemImage: "xmark") {
+                            withAnimation { didShowPlusStreakCard = true }
+                        }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.borderless)
+                        .foregroundStyle(.secondary)
+                    }
+                }
+            }
+        }
     }
 
     @ViewBuilder
