@@ -1,17 +1,17 @@
 //
 //  DayPeriod.swift
-//  ReminderRx
+//  ReminderRxKit
 //
 
 import Foundation
 
-/// Groups the day's doses into sections on Today.
-enum DayPeriod: CaseIterable, Identifiable {
+/// Groups the day's doses into sections on Today, and doses by time of day in insights.
+public enum DayPeriod: CaseIterable, Identifiable {
     case morning, afternoon, evening, night
 
-    var id: Self { self }
+    public var id: Self { self }
 
-    init(_ date: Date, calendar: Calendar = .current) {
+    public init(_ date: Date, calendar: Calendar = .current) {
         switch calendar.component(.hour, from: date) {
         case 5..<12: self = .morning
         case 12..<17: self = .afternoon
@@ -20,7 +20,7 @@ enum DayPeriod: CaseIterable, Identifiable {
         }
     }
 
-    var title: String {
+    public var title: String {
         switch self {
         case .morning: "Morning"
         case .afternoon: "Afternoon"
@@ -29,7 +29,7 @@ enum DayPeriod: CaseIterable, Identifiable {
         }
     }
 
-    var symbolName: String {
+    public var symbolName: String {
         switch self {
         case .morning: "sunrise.fill"
         case .afternoon: "sun.max.fill"

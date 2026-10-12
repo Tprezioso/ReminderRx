@@ -125,3 +125,19 @@ public struct AdherenceCalculator: Sendable {
         return result
     }
 }
+
+extension AdherenceCalculator {
+    /// Combines days into calendar weeks (each entry dated at its week's start), for long charts.
+    public func weekly(_ days: [DayAdherence]) -> [DayAdherence] {
+        Dictionary(grouping: days) { calendar.dateInterval(of: .weekOfYear, for: $0.day)?.start ?? $0.day }
+            .map { start, days in
+                DayAdherence(
+                    day: start,
+                    scheduled: days.reduce(0) { $0 + $1.scheduled },
+                    taken: days.reduce(0) { $0 + $1.taken },
+                    skipped: days.reduce(0) { $0 + $1.skipped }
+                )
+            }
+            .sorted { $0.day < $1.day }
+    }
+}

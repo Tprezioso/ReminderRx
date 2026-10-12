@@ -12,9 +12,22 @@ struct HistoryView: View {
     enum Range: Int, CaseIterable, Identifiable {
         case week = 7
         case month = 30
+        case quarter = 90
+        case year = 365
 
         var id: Self { self }
-        var title: String { self == .week ? "7 Days" : "30 Days" }
+        var title: String {
+            switch self {
+            case .week: "7 Days"
+            case .month: "30 Days"
+            case .quarter: "90 Days"
+            case .year: "1 Year"
+            }
+        }
+        /// 90 days and 1 year are Plus; 7 and 30 days stay free.
+        var requiresPlus: Bool { rawValue > 30 }
+        /// Long ranges chart weekly so bars stay readable.
+        var isWeekly: Bool { rawValue > 35 }
     }
 
     @Environment(AppRouter.self) private var router
@@ -51,6 +64,10 @@ struct HistoryView: View {
             .plusPaywall($paywall)
             #if DEBUG
             .onChange(of: router.debugExport, initial: true) { if router.debugExport { isExporting = true } }
+            .task {
+                let days = UserDefaults.standard.integer(forKey: "debugRange")
+                if let debugRange = Range(rawValue: days) { range = debugRange }
+            }
             #endif
             .sheet(isPresented: $isExporting) {
                 ReportExportView(medications: filteredMedications, title: filteredMedications.count == 1 ? filteredMedications[0].name : "All medications")
@@ -85,6 +102,19 @@ struct HistoryView: View {
         }
     }
 
+    /// Choosing a Plus range without Plus shows the paywall instead.
+    private var rangeSelection: Binding<Range> {
+        Binding {
+            range
+        } set: { newValue in
+            if newValue.requiresPlus && !purchases.isPlus {
+                paywall = .insights
+            } else {
+                withAnimation { range = newValue }
+            }
+        }
+    }
+
     private func content(now: Date) -> some View {
         let snapshots = filteredMedications.map(\.snapshot)
         let ids = Set(filteredMedications.map(\.id))
@@ -94,7 +124,7 @@ struct HistoryView: View {
 
         return List {
             Section {
-                Picker("Range", selection: $range.animation()) {
+                Picker("Range", selection: rangeSelection) {
                     ForEach(Range.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
@@ -131,17 +161,20 @@ struct HistoryView: View {
             }
 
             Section {
-                AdherenceChart(days: days, range: range)
+                AdherenceChart(days: range.isWeekly ? calculator.weekly(days) : days, range: range)
             } header: {
-                Text("Daily adherence")
+                Text(range.isWeekly ? "Weekly adherence" : "Daily adherence")
             } footer: {
-                Text("Share of scheduled doses taken each day. Tap a bar for details.")
+                Text("Share of scheduled doses taken each \(range.isWeekly ? "week" : "day"). Tap a bar for details.")
             }
+
+            InsightsSection(medications: filteredMedications, days: range.rawValue, now: now, paywall: $paywall)
 
             DoseLogSections(
                 medications: filteredMedications,
                 logs: logs.filter { $0.medication.map { ids.contains($0.id) } ?? false },
-                days: range.rawValue,
+                // The full log of a year would be overwhelming; long ranges show the last 30 days.
+                days: min(range.rawValue, 30),
                 now: now
             )
         }
@@ -188,6 +221,9 @@ private struct AdherenceChart: View {
 
     private var selectedDay: DayAdherence? {
         guard let selectedDate else { return nil }
+        if range.isWeekly {
+            return days.last { $0.day <= selectedDate }
+        }
         return days.first { Calendar.current.isDate($0.day, inSameDayAs: selectedDate) }
     }
 
@@ -196,7 +232,7 @@ private struct AdherenceChart: View {
             ForEach(days) { day in
                 if let rate = day.rate {
                     BarMark(
-                        x: .value("Day", day.day, unit: .day),
+                        x: .value("Day", day.day, unit: unit),
                         y: .value("Taken", rate * 100),
                         width: .ratio(range == .week ? 0.5 : 0.7)
                     )
@@ -209,7 +245,7 @@ private struct AdherenceChart: View {
             }
 
             if let selectedDay {
-                RuleMark(x: .value("Selected", selectedDay.day, unit: .day))
+                RuleMark(x: .value("Selected", selectedDay.day, unit: unit))
                     .foregroundStyle(.secondary.opacity(0.25))
                     .lineStyle(StrokeStyle(lineWidth: 2))
                     .annotation(position: .top, spacing: 4, overflowResolution: .init(x: .fit(to: .chart), y: .disabled)) {
@@ -228,8 +264,15 @@ private struct AdherenceChart: View {
             }
         }
         .chartXAxis {
-            AxisMarks(values: .stride(by: .day, count: range == .week ? 1 : 7)) { _ in
-                AxisValueLabel(format: range == .week ? .dateTime.weekday(.narrow) : .dateTime.month(.abbreviated).day(), centered: true)
+            switch range {
+            case .week:
+                AxisMarks(values: .stride(by: .day)) { _ in AxisValueLabel(format: .dateTime.weekday(.narrow), centered: true) }
+            case .month:
+                AxisMarks(values: .stride(by: .day, count: 7)) { _ in AxisValueLabel(format: .dateTime.month(.abbreviated).day(), centered: true) }
+            case .quarter:
+                AxisMarks(values: .stride(by: .month)) { _ in AxisValueLabel(format: .dateTime.month(.abbreviated)) }
+            case .year:
+                AxisMarks(values: .stride(by: .month, count: 2)) { _ in AxisValueLabel(format: .dateTime.month(.abbreviated)) }
             }
         }
         .chartXSelection(value: $selectedDate)
@@ -237,15 +280,17 @@ private struct AdherenceChart: View {
         .padding(.vertical, 8)
     }
 
+    private var unit: Calendar.Component { range.isWeekly ? .weekOfYear : .day }
+
     private var xDomain: ClosedRange<Date> {
         let first = days.first?.day ?? .now
-        let last = Calendar.current.date(byAdding: .day, value: 1, to: days.last?.day ?? .now) ?? .now
+        let last = Calendar.current.date(byAdding: unit, value: 1, to: days.last?.day ?? .now) ?? .now
         return first...last
     }
 
     private func tooltip(for day: DayAdherence) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(day.day.formatted(.dateTime.weekday(.abbreviated).month().day()))
+            Text(range.isWeekly ? "Week of \(day.day.formatted(.dateTime.month().day()))" : day.day.formatted(.dateTime.weekday(.abbreviated).month().day()))
                 .font(.caption.weight(.semibold))
             if day.scheduled == 0 {
                 Text("Nothing scheduled").font(.caption2).foregroundStyle(.secondary)

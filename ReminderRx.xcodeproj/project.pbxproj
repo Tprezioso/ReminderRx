@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		17F2C74339863486F8D06AA9 /* ReportPDFRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */; };
 		407A33D14716FF7BD8A4A057 /* PlusPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9AD14453CBF36594377062 /* PlusPaywallView.swift */; };
 		551573E2273B5D490048F779 /* ReminderRxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551573E1273B5D490048F779 /* ReminderRxApp.swift */; };
 		551573E6273B5D4A0048F779 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 551573E5273B5D4A0048F779 /* Assets.xcassets */; };
@@ -26,7 +27,6 @@
 		559F59533074842D00F0EC6E /* SupplyBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59523074842D00F0EC6E /* SupplyBar.swift */; };
 		559F59553074842E00F0EC6E /* CelebrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59543074842E00F0EC6E /* CelebrationView.swift */; };
 		559F59583074844E00F0EC6E /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59573074844E00F0EC6E /* AppRouter.swift */; };
-		559F595B3074844E00F0EC6E /* DayPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F595A3074844E00F0EC6E /* DayPeriod.swift */; };
 		559F595D3074845E00F0EC6E /* DoseRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F595C3074845E00F0EC6E /* DoseRow.swift */; };
 		559F595F3074845E00F0EC6E /* TodayHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F595E3074845E00F0EC6E /* TodayHeader.swift */; };
 		559F59613074847D00F0EC6E /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59603074847D00F0EC6E /* TodayView.swift */; };
@@ -41,9 +41,9 @@
 		559F597F3074871400F0EC6E /* HealthImportService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F597E3074871400F0EC6E /* HealthImportService.swift */; };
 		559F59813074871400F0EC6E /* HealthImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59803074871400F0EC6E /* HealthImportView.swift */; };
 		559F59A1307490A100F0EC6E /* ScreenshotSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59A0307490A100F0EC6E /* ScreenshotSeeder.swift */; };
-		8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */; };
-		17F2C74339863486F8D06AA9 /* ReportPDFRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */; };
 		5680DA1D09451E60B43977D9 /* ReportExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */; };
+		8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */; };
+		00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89607C812AFB5B84BC339B8B /* InsightsSection.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -90,6 +90,7 @@
 
 /* Begin PBXFileReference section */
 		0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
+		33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportExportView.swift; sourceTree = "<group>"; };
 		551573DE273B5D490048F779 /* Script Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Script Tracker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		551573E1273B5D490048F779 /* ReminderRxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderRxApp.swift; sourceTree = "<group>"; };
 		551573E5273B5D4A0048F779 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -111,7 +112,6 @@
 		559F59523074842D00F0EC6E /* SupplyBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupplyBar.swift; sourceTree = "<group>"; };
 		559F59543074842E00F0EC6E /* CelebrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CelebrationView.swift; sourceTree = "<group>"; };
 		559F59573074844E00F0EC6E /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
-		559F595A3074844E00F0EC6E /* DayPeriod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayPeriod.swift; sourceTree = "<group>"; };
 		559F595C3074845E00F0EC6E /* DoseRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseRow.swift; sourceTree = "<group>"; };
 		559F595E3074845E00F0EC6E /* TodayHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayHeader.swift; sourceTree = "<group>"; };
 		559F59603074847D00F0EC6E /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
@@ -129,7 +129,7 @@
 		583BB249D3AD91CD4B7AE772 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
 		7D9AD14453CBF36594377062 /* PlusPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlusPaywallView.swift; sourceTree = "<group>"; };
 		E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPDFRenderer.swift; sourceTree = "<group>"; };
-		33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportExportView.swift; sourceTree = "<group>"; };
+		89607C812AFB5B84BC339B8B /* InsightsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsSection.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -190,6 +190,15 @@
 				0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */,
 			);
 			path = Store;
+			sourceTree = "<group>";
+		};
+		3BAAEB905BD4CDEDA6A1E515 /* Reports */ = {
+			isa = PBXGroup;
+			children = (
+				33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */,
+				E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */,
+			);
+			path = Reports;
 			sourceTree = "<group>";
 		};
 		551573D5273B5D490048F779 = {
@@ -302,7 +311,6 @@
 		559F59593074844E00F0EC6E /* Today */ = {
 			isa = PBXGroup;
 			children = (
-				559F595A3074844E00F0EC6E /* DayPeriod.swift */,
 				559F595C3074845E00F0EC6E /* DoseRow.swift */,
 				559F595E3074845E00F0EC6E /* TodayHeader.swift */,
 				559F59603074847D00F0EC6E /* TodayView.swift */,
@@ -331,6 +339,7 @@
 		559F596A3074851300F0EC6E /* History */ = {
 			isa = PBXGroup;
 			children = (
+				89607C812AFB5B84BC339B8B /* InsightsSection.swift */,
 				559F596B3074851300F0EC6E /* HistoryView.swift */,
 			);
 			path = History;
@@ -358,15 +367,6 @@
 				7D9AD14453CBF36594377062 /* PlusPaywallView.swift */,
 			);
 			path = Plus;
-			sourceTree = "<group>";
-		};
-		3BAAEB905BD4CDEDA6A1E515 /* Reports */ = {
-			isa = PBXGroup;
-			children = (
-				33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */,
-				E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */,
-			);
-			path = Reports;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -553,6 +553,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */,
 				5680DA1D09451E60B43977D9 /* ReportExportView.swift in Sources */,
 				17F2C74339863486F8D06AA9 /* ReportPDFRenderer.swift in Sources */,
 				407A33D14716FF7BD8A4A057 /* PlusPaywallView.swift in Sources */,
@@ -574,7 +575,6 @@
 				559F59513074842D00F0EC6E /* ProgressRing.swift in Sources */,
 				559F597F3074871400F0EC6E /* HealthImportService.swift in Sources */,
 				5551DD0B27668E200002E873 /* Prescriptions.xcdatamodeld in Sources */,
-				559F595B3074844E00F0EC6E /* DayPeriod.swift in Sources */,
 				559F59583074844E00F0EC6E /* AppRouter.swift in Sources */,
 				559F59553074842E00F0EC6E /* CelebrationView.swift in Sources */,
 				559F596C3074851300F0EC6E /* HistoryView.swift in Sources */,
