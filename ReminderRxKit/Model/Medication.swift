@@ -29,6 +29,10 @@ public final class Medication {
 
     public var createdAt: Date = Date()
     public var archivedAt: Date?
+    /// When the person actually started taking it, if different from when it was added.
+    public var startedAt: Date?
+    /// Who takes it; `nil` is the device owner ("Me").
+    public var person: Person?
 
     @Relationship(deleteRule: .cascade, inverse: \DoseLog.medication)
     public var doses: [DoseLog]? = []
@@ -83,6 +87,9 @@ public final class Medication {
     }
 
     public var isArchived: Bool { archivedAt != nil }
+
+    /// The date shown as "Started" and marked on Effects charts.
+    public var effectiveStartDate: Date { startedAt ?? createdAt }
 
     public var isLowOnSupply: Bool {
         tracksSupply && pillsRemaining <= lowSupplyThreshold

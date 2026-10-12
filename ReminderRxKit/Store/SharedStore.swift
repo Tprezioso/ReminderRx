@@ -9,7 +9,9 @@ import SwiftData
 /// The SwiftData store, kept in the App Group so the app, widgets and intents share it.
 public enum SharedStore {
     public static let appGroupID = "group.com.Swifttom.ReminderRx"
-    public static let schema = Schema([Medication.self, DoseLog.self])
+    /// 2.1 added `Person`, `SymptomEntry` and two optional `Medication` properties. These are
+    /// additive changes, so SwiftData migrates 2.0 stores automatically.
+    public static let schema = Schema([Medication.self, DoseLog.self, Person.self, SymptomEntry.self])
 
     public static let container: ModelContainer = {
         do {

@@ -46,6 +46,7 @@ final class MedicationEditorModel {
     var color: MedColor = .blue
     var symbolName = MedicationForm.tablet.symbolName
     var notes = ""
+    var startedAt = Date.now
 
     var frequency: FrequencyKind = .daily
     var weekdays: Set<Int> = [2, 3, 4, 5, 6]
@@ -75,6 +76,7 @@ final class MedicationEditorModel {
         color = medication.color
         symbolName = medication.symbolName
         notes = medication.notes
+        startedAt = medication.effectiveStartDate
         remindersEnabled = medication.remindersEnabled
         tracksSupply = medication.tracksSupply
         pillsRemaining = medication.pillsRemaining
@@ -133,6 +135,7 @@ final class MedicationEditorModel {
         target.color = color
         target.symbolName = symbolName
         target.notes = notes
+        target.startedAt = startedAt
         target.schedule = schedule
         target.remindersEnabled = remindersEnabled && frequency != .asNeeded
         target.tracksSupply = tracksSupply

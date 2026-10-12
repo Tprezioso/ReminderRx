@@ -89,6 +89,7 @@ struct MedicationEditorView: View {
                     Label(form.displayName, systemImage: form.symbolName).tag(form)
                 }
             }
+            DatePicker("Started", selection: $model.startedAt, in: ...Date.now, displayedComponents: .date)
         }
     }
 
