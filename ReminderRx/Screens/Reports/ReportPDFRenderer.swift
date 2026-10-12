@@ -12,17 +12,20 @@ import SwiftUI
 enum ReportPDFRenderer {
     static let pageSize = CGSize(width: 612, height: 792)
 
-    /// Extra pages contributed by later features (journal, Medication Effects), drawn after the summary.
+    /// Extra pages contributed by other features (journal), drawn after the summary.
     static func render(_ summary: ReportSummary, extraPages: [AnyView] = []) throws -> URL {
-        let pages = pages(for: summary) + extraPages
-        let url = URL.temporaryDirectory.appending(path: fileName(for: summary, extension: "pdf"))
+        try render(header: ReportHeader(summary), pages: pages(for: summary) + extraPages)
+    }
+
+    static func render(header: ReportHeader, pages: [AnyView]) throws -> URL {
+        let url = URL.temporaryDirectory.appending(path: header.fileName(extension: "pdf"))
         var mediaBox = CGRect(origin: .zero, size: pageSize)
         guard let context = CGContext(url as CFURL, mediaBox: &mediaBox, nil) else {
             throw CocoaError(.fileWriteUnknown)
         }
         for (index, page) in pages.enumerated() {
             let renderer = ImageRenderer(content:
-                ReportPage(summary: summary, number: index + 1, count: pages.count) { page }
+                ReportPage(header: header, number: index + 1, count: pages.count) { page }
                     .environment(\.colorScheme, .light)
             )
             renderer.proposedSize = ProposedViewSize(pageSize)
@@ -37,9 +40,7 @@ enum ReportPDFRenderer {
     }
 
     static func fileName(for summary: ReportSummary, extension ext: String) -> String {
-        let date = summary.generatedAt.formatted(.iso8601.year().month().day())
-        let name = summary.title.replacingOccurrences(of: "/", with: "-")
-        return "\(name) \(date).\(ext)"
+        ReportHeader(summary).fileName(extension: ext)
     }
 
     private static let firstPageRows = 6
@@ -92,8 +93,35 @@ private extension Collection {
 
 // MARK: - Page chrome
 
+/// What a report page's header shows.
+struct ReportHeader {
+    var heading = "Medication Report"
+    var title: String
+    var start: Date
+    var end: Date
+    var generatedAt = Date.now
+
+    init(heading: String = "Medication Report", title: String, start: Date, end: Date, generatedAt: Date = .now) {
+        self.heading = heading
+        self.title = title
+        self.start = start
+        self.end = end
+        self.generatedAt = generatedAt
+    }
+
+    init(_ summary: ReportSummary) {
+        self.init(title: summary.title, start: summary.start, end: summary.end, generatedAt: summary.generatedAt)
+    }
+
+    func fileName(extension ext: String) -> String {
+        let date = generatedAt.formatted(.iso8601.year().month().day())
+        let name = "\(heading) \(title)".replacingOccurrences(of: "/", with: "-")
+        return "\(name) \(date).\(ext)"
+    }
+}
+
 private struct ReportPage<Content: View>: View {
-    let summary: ReportSummary
+    let header: ReportHeader
     let number: Int
     let count: Int
     @ViewBuilder var content: Content
@@ -102,14 +130,14 @@ private struct ReportPage<Content: View>: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Medication Report").font(.system(size: 20, weight: .bold))
-                    Text(summary.title).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
+                    Text(header.heading).font(.system(size: 20, weight: .bold))
+                    Text(header.title).font(.system(size: 13, weight: .medium)).foregroundStyle(.secondary)
                 }
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text("\(summary.start.formatted(date: .abbreviated, time: .omitted)) – \(summary.end.formatted(date: .abbreviated, time: .omitted))")
+                    Text("\(header.start.formatted(date: .abbreviated, time: .omitted)) – \(header.end.formatted(date: .abbreviated, time: .omitted))")
                         .font(.system(size: 11, weight: .semibold))
-                    Text("Generated \(summary.generatedAt.formatted(date: .abbreviated, time: .shortened))")
+                    Text("Generated \(header.generatedAt.formatted(date: .abbreviated, time: .shortened))")
                         .font(.system(size: 9)).foregroundStyle(.secondary)
                 }
             }

@@ -14,6 +14,8 @@ struct MedicationEditorView: View {
     @State private var model: MedicationEditorModel
     @State private var isConfirmingDelete = false
     @Query(sort: \Person.createdAt) private var people: [Person]
+    @Environment(PurchaseManager.self) private var purchases
+    @State private var paywall: PlusFeature?
     @FocusState private var isNameFocused: Bool
 
     init(model: MedicationEditorModel) {
@@ -38,6 +40,7 @@ struct MedicationEditorView: View {
                 }
             }
             .scrollDismissesKeyboard(.interactively)
+            .plusPaywall($paywall)
             .navigationTitle(model.isNew ? "New Medication" : "Edit Medication")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -191,6 +194,17 @@ struct MedicationEditorView: View {
 
     private func manageSection(_ medication: Medication) -> some View {
         Section {
+            if medication.person == nil && !medication.schedule.isAsNeeded {
+                if purchases.isPlus {
+                    NavigationLink {
+                        EffectsView(initialMedicationID: medication.id)
+                    } label: {
+                        Label("Medication Effects", systemImage: "waveform.path.ecg")
+                    }
+                } else {
+                    Button("Medication Effects", systemImage: "waveform.path.ecg") { paywall = .effects }
+                }
+            }
             Button(medication.isArchived ? "Restore Medication" : "Archive Medication", systemImage: "archivebox") {
                 medication.archivedAt = medication.isArchived ? nil : .now
                 DoseActions(context: modelContext).commit()

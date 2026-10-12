@@ -42,6 +42,7 @@ struct HistoryView: View {
     @State private var medicationFilter: UUID?
     @State private var paywall: PlusFeature?
     @State private var isExporting = false
+    @State private var isShowingEffects = false
 
     private var calculator: AdherenceCalculator { AdherenceCalculator() }
 
@@ -66,11 +67,13 @@ struct HistoryView: View {
             .background(BrandBackground())
             .navigationTitle("History")
             .plusPaywall($paywall)
+            .navigationDestination(isPresented: $isShowingEffects) { EffectsView() }
             #if DEBUG
             .onChange(of: router.debugExport, initial: true) { if router.debugExport { isExporting = true } }
             .task {
                 let days = UserDefaults.standard.integer(forKey: "debugRange")
                 if let debugRange = Range(rawValue: days) { range = debugRange }
+                if ProcessInfo.processInfo.arguments.contains("-debugEffects") { isShowingEffects = true }
             }
             #endif
             .sheet(isPresented: $isExporting) {
@@ -184,6 +187,31 @@ struct HistoryView: View {
                 Text(range.isWeekly ? "Weekly adherence" : "Daily adherence")
             } footer: {
                 Text("Share of scheduled doses taken each \(range.isWeekly ? "week" : "day"). Tap a bar for details.")
+            }
+
+            Section {
+                Button {
+                    purchases.unlock(.effects, paywall: $paywall) { isShowingEffects = true }
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "waveform.path.ecg")
+                            .font(.title2)
+                            .foregroundStyle(.white)
+                            .frame(width: 44, height: 44)
+                            .background(LinearGradient(colors: Theme.brandColors, startPoint: .topLeading, endPoint: .bottomTrailing), in: .rect(cornerRadius: 12))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Medication Effects").font(.headline)
+                            Text("Blood pressure, glucose, heart rate, weight and sleep from Health, next to your medications")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: purchases.isPlus ? "chevron.right" : "sparkles")
+                            .foregroundStyle(purchases.isPlus ? AnyShapeStyle(.tertiary) : AnyShapeStyle(.tint))
+                    }
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
             }
 
             InsightsSection(medications: filteredMedications, days: range.rawValue, now: now, paywall: $paywall)

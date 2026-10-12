@@ -58,6 +58,9 @@ enum ScreenshotSeeder {
         let max = Person(name: "Max", color: .orange, symbolName: "dog.fill", createdAt: start)
         context.insert(mom)
         context.insert(max)
+        // Long-term medications started a year ago; Lisinopril is the recent change Effects compares around.
+        for medication in medications { medication.startedAt = calendar.date(byAdding: .day, value: -400, to: today) }
+        medications.first { $0.name == "Lisinopril" }?.startedAt = calendar.date(byAdding: .day, value: -45, to: today)
         medications.first { $0.name == "Amlodipine" }?.person = mom
         medications.first { $0.name == "Donepezil" }?.person = mom
         medications.first { $0.name == "Apoquel" }?.person = max

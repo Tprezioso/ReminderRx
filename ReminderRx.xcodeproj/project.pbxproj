@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89607C812AFB5B84BC339B8B /* InsightsSection.swift */; };
 		17F2C74339863486F8D06AA9 /* ReportPDFRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */; };
 		407A33D14716FF7BD8A4A057 /* PlusPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D9AD14453CBF36594377062 /* PlusPaywallView.swift */; };
 		551573E2273B5D490048F779 /* ReminderRxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 551573E1273B5D490048F779 /* ReminderRxApp.swift */; };
@@ -42,10 +43,11 @@
 		559F59813074871400F0EC6E /* HealthImportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59803074871400F0EC6E /* HealthImportView.swift */; };
 		559F59A1307490A100F0EC6E /* ScreenshotSeeder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 559F59A0307490A100F0EC6E /* ScreenshotSeeder.swift */; };
 		5680DA1D09451E60B43977D9 /* ReportExportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */; };
-		8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */; };
-		00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89607C812AFB5B84BC339B8B /* InsightsSection.swift */; };
 		5A1526944B3D5A2EE6616110 /* PeopleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE441B62B310B2CE1EA4258D /* PeopleView.swift */; };
+		8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */; };
 		8B7FFB804179805273F4FE01 /* JournalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */; };
+		C4B3170C594D792F4B8DE9F4 /* HealthMetricsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA64DE70E1879987A7AFA8C5 /* HealthMetricsService.swift */; };
+		09BCA455DB08E827FD044E13 /* EffectsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 666B53BA6B394C860B26C953 /* EffectsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -92,6 +94,7 @@
 
 /* Begin PBXFileReference section */
 		0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseManager.swift; sourceTree = "<group>"; };
+		324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalViews.swift; sourceTree = "<group>"; };
 		33839E9C1BA0369C7A2A7246 /* ReportExportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportExportView.swift; sourceTree = "<group>"; };
 		551573DE273B5D490048F779 /* Script Tracker.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Script Tracker.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		551573E1273B5D490048F779 /* ReminderRxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderRxApp.swift; sourceTree = "<group>"; };
@@ -130,10 +133,11 @@
 		559F59A0307490A100F0EC6E /* ScreenshotSeeder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenshotSeeder.swift; sourceTree = "<group>"; };
 		583BB249D3AD91CD4B7AE772 /* Products.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = Products.storekit; sourceTree = "<group>"; };
 		7D9AD14453CBF36594377062 /* PlusPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlusPaywallView.swift; sourceTree = "<group>"; };
-		E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPDFRenderer.swift; sourceTree = "<group>"; };
 		89607C812AFB5B84BC339B8B /* InsightsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsSection.swift; sourceTree = "<group>"; };
 		AE441B62B310B2CE1EA4258D /* PeopleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeopleView.swift; sourceTree = "<group>"; };
-		324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalViews.swift; sourceTree = "<group>"; };
+		E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPDFRenderer.swift; sourceTree = "<group>"; };
+		FA64DE70E1879987A7AFA8C5 /* HealthMetricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthMetricsService.swift; sourceTree = "<group>"; };
+		666B53BA6B394C860B26C953 /* EffectsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -205,6 +209,14 @@
 			path = Reports;
 			sourceTree = "<group>";
 		};
+		4AC66949E541630297B832F0 /* Journal */ = {
+			isa = PBXGroup;
+			children = (
+				324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */,
+			);
+			path = Journal;
+			sourceTree = "<group>";
+		};
 		551573D5273B5D490048F779 = {
 			isa = PBXGroup;
 			children = (
@@ -274,6 +286,7 @@
 		559F59423074823D00F0EC6E /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				FA64DE70E1879987A7AFA8C5 /* HealthMetricsService.swift */,
 				559F59433074823D00F0EC6E /* AppDelegate.swift */,
 				559F59453074823D00F0EC6E /* NotificationService.swift */,
 				559F59573074844E00F0EC6E /* AppRouter.swift */,
@@ -299,6 +312,7 @@
 		559F59563074844E00F0EC6E /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				649AF79C6FEF8A2BAF821113 /* Effects */,
 				4AC66949E541630297B832F0 /* Journal */,
 				A3DFBA10C7CA18DCA4026E1A /* People */,
 				3BAAEB905BD4CDEDA6A1E515 /* Reports */,
@@ -367,14 +381,6 @@
 			path = Onboarding;
 			sourceTree = "<group>";
 		};
-		E1340A43B2E01C3C79002961 /* Plus */ = {
-			isa = PBXGroup;
-			children = (
-				7D9AD14453CBF36594377062 /* PlusPaywallView.swift */,
-			);
-			path = Plus;
-			sourceTree = "<group>";
-		};
 		A3DFBA10C7CA18DCA4026E1A /* People */ = {
 			isa = PBXGroup;
 			children = (
@@ -383,12 +389,20 @@
 			path = People;
 			sourceTree = "<group>";
 		};
-		4AC66949E541630297B832F0 /* Journal */ = {
+		E1340A43B2E01C3C79002961 /* Plus */ = {
 			isa = PBXGroup;
 			children = (
-				324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */,
+				7D9AD14453CBF36594377062 /* PlusPaywallView.swift */,
 			);
-			path = Journal;
+			path = Plus;
+			sourceTree = "<group>";
+		};
+		649AF79C6FEF8A2BAF821113 /* Effects */ = {
+			isa = PBXGroup;
+			children = (
+				666B53BA6B394C860B26C953 /* EffectsView.swift */,
+			);
+			path = Effects;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -575,6 +589,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				09BCA455DB08E827FD044E13 /* EffectsView.swift in Sources */,
+				C4B3170C594D792F4B8DE9F4 /* HealthMetricsService.swift in Sources */,
 				8B7FFB804179805273F4FE01 /* JournalViews.swift in Sources */,
 				5A1526944B3D5A2EE6616110 /* PeopleView.swift in Sources */,
 				00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */,
@@ -776,7 +792,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Script Tracker can import the medications you've already added in the Health app.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Script Tracker reads medications you've added in the Health app so you can import them, and, if you choose, measurements like blood pressure, glucose, heart rate, weight and sleep to chart next to your medications. Your data stays on your device.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Script Tracker only reads medications from the Health app. It doesn't write any data to Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -813,7 +829,7 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
-				INFOPLIST_KEY_NSHealthShareUsageDescription = "Script Tracker can import the medications you've already added in the Health app.";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Script Tracker reads medications you've added in the Health app so you can import them, and, if you choose, measurements like blood pressure, glucose, heart rate, weight and sleep to chart next to your medications. Your data stays on your device.";
 				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Script Tracker only reads medications from the Health app. It doesn't write any data to Health.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
