@@ -35,6 +35,7 @@ final class AppRouter {
 
     #if DEBUG
     var debugPaywall: PlusFeature?
+    var debugExport = false
 
     /// Opens a tab or sheet from launch arguments (`-debugTab history`, `-debugSheet editor`)
     /// so screens can be captured from the command line.
@@ -50,6 +51,7 @@ final class AppRouter {
         case "editor": editor = medications.first.map(EditorRoute.edit)
         case "settings": isShowingSettings = true
         case "paywall": debugPaywall = .effects
+        case "export": debugExport = true
         default: break
         }
     }

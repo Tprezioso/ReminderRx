@@ -18,10 +18,13 @@ struct HistoryView: View {
     }
 
     @Environment(AppRouter.self) private var router
+    @Environment(PurchaseManager.self) private var purchases
     @Query(sort: \Medication.name) private var medications: [Medication]
     @Query(sort: \DoseLog.loggedAt, order: .reverse) private var logs: [DoseLog]
     @State private var range: Range = .week
     @State private var medicationFilter: UUID?
+    @State private var paywall: PlusFeature?
+    @State private var isExporting = false
 
     private var calculator: AdherenceCalculator { AdherenceCalculator() }
 
@@ -45,12 +48,25 @@ struct HistoryView: View {
             }
             .background(BrandBackground())
             .navigationTitle("History")
+            .plusPaywall($paywall)
+            #if DEBUG
+            .onChange(of: router.debugExport, initial: true) { if router.debugExport { isExporting = true } }
+            #endif
+            .sheet(isPresented: $isExporting) {
+                ReportExportView(medications: filteredMedications, title: filteredMedications.count == 1 ? filteredMedications[0].name : "All medications")
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Settings", systemImage: "gearshape") { router.isShowingSettings = true }
                 }
                 ToolbarItem(placement: .primaryAction) {
                     filterMenu
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    Button("Export", systemImage: "square.and.arrow.up") {
+                        purchases.unlock(.reports, paywall: $paywall) { isExporting = true }
+                    }
+                    .disabled(medications.isEmpty)
                 }
             }
         }
