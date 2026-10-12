@@ -13,6 +13,7 @@ struct MedicationEditorView: View {
     @Environment(NotificationService.self) private var notificationService
     @State private var model: MedicationEditorModel
     @State private var isConfirmingDelete = false
+    @Query(sort: \Person.createdAt) private var people: [Person]
     @FocusState private var isNameFocused: Bool
 
     init(model: MedicationEditorModel) {
@@ -90,6 +91,14 @@ struct MedicationEditorView: View {
                 }
             }
             DatePicker("Started", selection: $model.startedAt, in: ...Date.now, displayedComponents: .date)
+            if !people.isEmpty {
+                Picker("For", selection: $model.person) {
+                    Label("Me", systemImage: "person.crop.circle.fill").tag(Person?.none)
+                    ForEach(people) { person in
+                        Label(person.name, systemImage: person.symbolName).tag(Person?.some(person))
+                    }
+                }
+            }
         }
     }
 

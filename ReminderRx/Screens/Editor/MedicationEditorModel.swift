@@ -47,6 +47,7 @@ final class MedicationEditorModel {
     var symbolName = MedicationForm.tablet.symbolName
     var notes = ""
     var startedAt = Date.now
+    var person: Person?
 
     var frequency: FrequencyKind = .daily
     var weekdays: Set<Int> = [2, 3, 4, 5, 6]
@@ -63,8 +64,9 @@ final class MedicationEditorModel {
 
     var isNew: Bool { medication == nil }
 
-    init(medication: Medication?, colorIndex: Int = 0, defaultLowSupplyThreshold: Int = 7) {
+    init(medication: Medication?, colorIndex: Int = 0, defaultLowSupplyThreshold: Int = 7, person: Person? = nil) {
         self.medication = medication
+        self.person = medication?.person ?? person
         guard let medication else {
             color = .cycling(colorIndex)
             lowSupplyThreshold = defaultLowSupplyThreshold
@@ -136,6 +138,7 @@ final class MedicationEditorModel {
         target.symbolName = symbolName
         target.notes = notes
         target.startedAt = startedAt
+        target.person = person
         target.schedule = schedule
         target.remindersEnabled = remindersEnabled && frequency != .asNeeded
         target.tracksSupply = tracksSupply

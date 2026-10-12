@@ -17,8 +17,10 @@ public struct ReminderMedication: Sendable {
     public var pillsRemaining: Int
     /// Scheduled times that already have a log, so they don't get a reminder.
     public var loggedDates: Set<Date>
+    /// Who takes it, when that's someone other than the device owner.
+    public var personName: String?
 
-    public init(id: UUID, name: String, dosage: String, form: MedicationForm, snapshot: MedicationSnapshot, remindersEnabled: Bool, isLowOnSupply: Bool, pillsRemaining: Int, loggedDates: Set<Date>) {
+    public init(id: UUID, name: String, dosage: String, form: MedicationForm, snapshot: MedicationSnapshot, remindersEnabled: Bool, isLowOnSupply: Bool, pillsRemaining: Int, loggedDates: Set<Date>, personName: String? = nil) {
         self.id = id
         self.name = name
         self.dosage = dosage
@@ -28,6 +30,7 @@ public struct ReminderMedication: Sendable {
         self.isLowOnSupply = isLowOnSupply
         self.pillsRemaining = pillsRemaining
         self.loggedDates = loggedDates
+        self.personName = personName
     }
 }
 
@@ -42,7 +45,8 @@ extension Medication {
             remindersEnabled: remindersEnabled,
             isLowOnSupply: isLowOnSupply,
             pillsRemaining: pillsRemaining,
-            loggedDates: Set((doses ?? []).compactMap(\.scheduledDate))
+            loggedDates: Set((doses ?? []).compactMap(\.scheduledDate)),
+            personName: person?.name
         )
     }
 }
@@ -174,7 +178,7 @@ public struct ReminderPlanner: Sendable {
             kind: .dose,
             identifier: ReminderKind.dose.identifier(dose.id),
             fireDate: dose.scheduledDate,
-            title: "Time for \(medication.name)",
+            title: medication.personName.map { "\($0): Time for \(medication.name)" } ?? "Time for \(medication.name)",
             body: details.joined(separator: " · "),
             reference: ReminderReference(medicationID: medication.id, scheduledDate: dose.scheduledDate),
             category: ReminderCategory.dose,
@@ -188,8 +192,8 @@ public struct ReminderPlanner: Sendable {
             kind: .nudge,
             identifier: ReminderKind.nudge.identifier(dose.id),
             fireDate: fireDate,
-            title: "Did you take \(medication.name)?",
-            body: "Your \(time) dose hasn't been logged yet.",
+            title: "Did \(medication.personName ?? "you") take \(medication.name)?",
+            body: "\(medication.personName == nil ? "Your" : "The") \(time) dose hasn't been logged yet.",
             reference: ReminderReference(medicationID: medication.id, scheduledDate: dose.scheduledDate),
             category: ReminderCategory.dose,
             threadID: medication.id.uuidString
@@ -202,7 +206,7 @@ public struct ReminderPlanner: Sendable {
             kind: .refill,
             identifier: ReminderKind.refill.identifier(medication.id.uuidString),
             fireDate: fireDate,
-            title: "Time to refill \(medication.name)",
+            title: medication.personName.map { "\($0): Time to refill \(medication.name)" } ?? "Time to refill \(medication.name)",
             body: "Only \(medication.pillsRemaining) \(unit) left.",
             reference: ReminderReference(medicationID: medication.id, scheduledDate: nil),
             category: ReminderCategory.refill,

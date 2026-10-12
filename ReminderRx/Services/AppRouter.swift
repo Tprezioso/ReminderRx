@@ -32,6 +32,8 @@ final class AppRouter {
     var editor: EditorRoute?
     var isShowingSettings = false
     var isShowingHealthImport = false
+    /// Whose medications Today, Medications and History show.
+    var personFilter: PersonFilter = .everyone
 
     #if DEBUG
     var debugPaywall: PlusFeature?

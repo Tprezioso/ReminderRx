@@ -10,6 +10,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AppRouter.self) private var router
     @Query private var medications: [Medication]
+    @Query private var people: [Person]
     @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
     @AppStorage(SettingsView.defaultLowSupplyThresholdKey) private var defaultLowSupplyThreshold = 7
 
@@ -29,7 +30,12 @@ struct RootView: View {
         }
         .tabBarMinimizeBehavior(.onScrollDown)
         #if DEBUG
-        .task { router.applyDebugLaunchArguments(medications: medications.sorted { $0.name < $1.name }) }
+        .task {
+            router.applyDebugLaunchArguments(medications: medications.sorted { $0.name < $1.name })
+            if let name = UserDefaults.standard.string(forKey: "debugPerson"), let person = people.first(where: { $0.name == name }) {
+                router.personFilter = .person(person.id)
+            }
+        }
         .plusPaywall($router.debugPaywall)
         #endif
         .sheet(item: $router.editor) { route in
@@ -61,7 +67,13 @@ struct RootView: View {
     private func editorModel(for route: AppRouter.EditorRoute) -> MedicationEditorModel {
         switch route {
         case .new:
-            MedicationEditorModel(medication: nil, colorIndex: medications.count, defaultLowSupplyThreshold: defaultLowSupplyThreshold)
+            MedicationEditorModel(
+                medication: nil,
+                colorIndex: medications.count,
+                defaultLowSupplyThreshold: defaultLowSupplyThreshold,
+                // Adding while viewing one person's medications assigns it to them.
+                person: people.first { router.personFilter == .person($0.id) }
+            )
         case .edit(let medication):
             MedicationEditorModel(medication: medication)
         }

@@ -91,6 +91,10 @@ public final class Medication {
     /// The date shown as "Started" and marked on Effects charts.
     public var effectiveStartDate: Date { startedAt ?? createdAt }
 
+    /// The name with its person for anyone other than the device owner, e.g. "Lisinopril · Mom",
+    /// for places without room for a separate label (widgets, Siri).
+    public var labeledName: String { person.map { "\(name) · \($0.name)" } ?? name }
+
     public var isLowOnSupply: Bool {
         tracksSupply && pillsRemaining <= lowSupplyThreshold
     }

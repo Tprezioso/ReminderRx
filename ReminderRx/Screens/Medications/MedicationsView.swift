@@ -18,8 +18,9 @@ struct MedicationsView: View {
     private var actions: DoseActions { DoseActions(context: modelContext) }
 
     private var filtered: [Medication] {
-        guard !searchText.isEmpty else { return medications }
-        return medications.filter { $0.name.localizedStandardContains(searchText) }
+        let visible = medications.filter { router.personFilter.includes($0) }
+        guard !searchText.isEmpty else { return visible }
+        return visible.filter { $0.name.localizedStandardContains(searchText) }
     }
 
     var body: some View {
@@ -64,6 +65,9 @@ struct MedicationsView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Settings", systemImage: "gearshape") { router.isShowingSettings = true }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    PersonFilterMenu()
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Menu("Add", systemImage: "plus") {
@@ -126,8 +130,11 @@ struct MedicationCard: View {
             HStack(spacing: 14) {
                 MedIcon(medication, size: 48)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text(medication.name)
-                        .font(.headline)
+                    HStack(spacing: 6) {
+                        Text(medication.name)
+                            .font(.headline)
+                        PersonTag(person: medication.person)
+                    }
                     Text(subtitle)
                         .font(.subheadline)
                         .foregroundStyle(.secondary)

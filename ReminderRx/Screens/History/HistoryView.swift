@@ -32,7 +32,10 @@ struct HistoryView: View {
 
     @Environment(AppRouter.self) private var router
     @Environment(PurchaseManager.self) private var purchases
-    @Query(sort: \Medication.name) private var medications: [Medication]
+    @Query(sort: \Medication.name) private var allMedications: [Medication]
+    @Query(sort: \Person.createdAt) private var people: [Person]
+
+    private var medications: [Medication] { allMedications.filter { router.personFilter.includes($0) } }
     @Query(sort: \DoseLog.loggedAt, order: .reverse) private var logs: [DoseLog]
     @State private var range: Range = .week
     @State private var medicationFilter: UUID?
@@ -70,11 +73,14 @@ struct HistoryView: View {
             }
             #endif
             .sheet(isPresented: $isExporting) {
-                ReportExportView(medications: filteredMedications, title: filteredMedications.count == 1 ? filteredMedications[0].name : "All medications")
+                ReportExportView(medications: filteredMedications, title: reportTitle)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Settings", systemImage: "gearshape") { router.isShowingSettings = true }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    PersonFilterMenu()
                 }
                 ToolbarItem(placement: .primaryAction) {
                     filterMenu
@@ -100,6 +106,13 @@ struct HistoryView: View {
         } label: {
             Label("Filter", systemImage: medicationFilter == nil ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
         }
+    }
+
+    private var reportTitle: String {
+        let who = people.isEmpty ? nil : router.personFilter.title(people: people)
+        let what = medicationFilter == nil ? nil : filteredMedications.first?.name
+        let title = [who, what].compactMap(\.self).joined(separator: " · ")
+        return title.isEmpty ? "All medications" : title
     }
 
     /// Choosing a Plus range without Plus shows the paywall instead.

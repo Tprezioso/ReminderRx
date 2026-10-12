@@ -42,6 +42,17 @@ private func medication(
 @Suite struct ReminderPlannerTests {
     let planner = ReminderPlanner(scheduler: DoseScheduler(calendar: calendar))
 
+    @Test func remindersNameThePersonForSomeoneElse() {
+        var med = medication()
+        med.personName = "Mom"
+        let plan = planner.plan(for: [med], settings: settings(nudges: true, days: 1), refillAlertDates: [:], now: date(4, 7))
+        let dose = plan.reminders.first { $0.kind == .dose }
+        let nudge = plan.reminders.first { $0.kind == .nudge }
+        #expect(dose?.title == "Mom: Time for Lisinopril")
+        #expect(nudge?.title == "Did Mom take Lisinopril?")
+        #expect(nudge?.body.hasPrefix("The ") == true)
+    }
+
     func settings(nudges: Bool = false, budget: Int = 60, days: Int = 3) -> ReminderSettings {
         var settings = ReminderSettings()
         settings.nudgesEnabled = nudges

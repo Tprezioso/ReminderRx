@@ -25,7 +25,7 @@ public struct MedicationEntity: AppEntity, Identifiable {
     }
 
     public init(_ medication: Medication) {
-        self.init(id: medication.id, name: medication.name, dosage: medication.dosage)
+        self.init(id: medication.id, name: medication.labeledName, dosage: medication.dosage)
     }
 
     public var displayRepresentation: DisplayRepresentation {

@@ -20,7 +20,8 @@ struct TodayView: View {
     @State private var backdatingEntry: DoseEntry?
 
     private var actions: DoseActions { DoseActions(context: modelContext) }
-    private var activeMedications: [Medication] { medications.filter { !$0.isArchived } }
+    private var visibleMedications: [Medication] { medications.filter { router.personFilter.includes($0) } }
+    private var activeMedications: [Medication] { visibleMedications.filter { !$0.isArchived } }
 
     var body: some View {
         NavigationStack {
@@ -32,6 +33,9 @@ struct TodayView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Button("Settings", systemImage: "gearshape") { router.isShowingSettings = true }
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    PersonFilterMenu()
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Add Medication", systemImage: "plus") { router.editor = .new }
@@ -77,7 +81,7 @@ struct TodayView: View {
         let entries = DoseTimeline.entries(for: activeMedications, on: now, now: now)
         let taken = entries.filter { $0.status == .taken }.count
         let streak = AdherenceCalculator().currentStreak(
-            medications: medications.map(\.snapshot),
+            medications: visibleMedications.map(\.snapshot),
             logs: logs.compactMap(\.snapshot),
             now: now
         )

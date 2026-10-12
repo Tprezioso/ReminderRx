@@ -113,7 +113,7 @@ extension WidgetDose {
     static func make(medication: Medication, dose: ScheduledDose, status: DoseStatus) -> WidgetDose {
         WidgetDose(
             medicationID: medication.id,
-            name: medication.name,
+            name: medication.labeledName,
             dosage: medication.dosage,
             symbolName: medication.symbolName,
             color: medication.color,

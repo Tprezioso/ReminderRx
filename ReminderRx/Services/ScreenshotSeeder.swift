@@ -16,6 +16,8 @@ enum ScreenshotSeeder {
 
         try? context.delete(model: DoseLog.self)
         try? context.delete(model: Medication.self)
+        try? context.delete(model: SymptomEntry.self)
+        try? context.delete(model: Person.self)
 
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: .now)
@@ -40,8 +42,25 @@ enum ScreenshotSeeder {
             Medication(name: "Albuterol", dosage: "90 mcg", form: .inhaler, color: .green,
                        schedule: Schedule(frequency: .asNeeded, times: []),
                        pillsRemaining: 140, quantityPerFill: 200, createdAt: start),
+            Medication(name: "Amlodipine", dosage: "5 mg", form: .tablet, color: .red,
+                       schedule: Schedule(frequency: .daily, times: [DoseTime(hour: 9, minute: 0)]),
+                       pillsRemaining: 22, refillsRemaining: 2, createdAt: start),
+            Medication(name: "Donepezil", dosage: "10 mg", form: .tablet, color: .purple,
+                       schedule: Schedule(frequency: .daily, times: [DoseTime(hour: 21, minute: 0)]),
+                       pillsRemaining: 26, refillsRemaining: 4, createdAt: start),
+            Medication(name: "Apoquel", dosage: "16 mg", form: .tablet, color: .yellow,
+                       schedule: Schedule(frequency: .daily, times: [DoseTime(hour: 8, minute: 30)]),
+                       pillsRemaining: 12, createdAt: start),
         ]
         medications.forEach(context.insert)
+
+        let mom = Person(name: "Mom", color: .pink, symbolName: "heart.fill", createdAt: start)
+        let max = Person(name: "Max", color: .orange, symbolName: "dog.fill", createdAt: start)
+        context.insert(mom)
+        context.insert(max)
+        medications.first { $0.name == "Amlodipine" }?.person = mom
+        medications.first { $0.name == "Donepezil" }?.person = mom
+        medications.first { $0.name == "Apoquel" }?.person = max
 
         // Mostly-taken history with a handful of skips and misses, so the chart looks real.
         var rng = SeededGenerator(seed: 42)
@@ -63,7 +82,7 @@ enum ScreenshotSeeder {
                 }
             }
         }
-        if let albuterol = medications.last {
+        if let albuterol = medications.first(where: { $0.name == "Albuterol" }) {
             for daysAgo in [2, 9, 16] {
                 let date = calendar.date(byAdding: .day, value: -daysAgo, to: today)!.addingTimeInterval(15 * 3600)
                 let log = DoseLog(scheduledDate: nil, loggedAt: date, status: .taken, quantity: 2)

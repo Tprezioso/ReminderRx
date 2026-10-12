@@ -19,9 +19,12 @@ struct DoseRow: View {
             MedIcon(medication)
 
             VStack(alignment: .leading, spacing: 4) {
-                Text(medication.name)
-                    .font(.headline)
-                    .strikethrough(entry.status == .skipped)
+                HStack(spacing: 6) {
+                    Text(medication.name)
+                        .font(.headline)
+                        .strikethrough(entry.status == .skipped)
+                    PersonTag(person: medication.person)
+                }
                 Text(details)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)

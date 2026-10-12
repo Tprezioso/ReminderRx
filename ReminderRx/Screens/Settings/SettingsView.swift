@@ -24,6 +24,13 @@ struct SettingsView: View {
         NavigationStack {
             Form {
                 plusSection
+                Section {
+                    NavigationLink {
+                        PeopleView()
+                    } label: {
+                        Label("People", systemImage: "person.2.fill")
+                    }
+                }
                 notificationsSection
 
                 Section {
