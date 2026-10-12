@@ -91,6 +91,20 @@ enum ScreenshotSeeder {
             }
         }
 
+        // A journal for Me: mostly good days, a few headaches early on.
+        for dayOffset in stride(from: 1, through: 21, by: 1) where dayOffset % 3 != 2 {
+            let day = calendar.date(byAdding: .day, value: -dayOffset, to: today)!
+            let rough = dayOffset > 14 && dayOffset % 2 == 1
+            let entry = SymptomEntry(
+                day: day,
+                mood: rough ? 2 : (dayOffset % 4 == 0 ? 3 : 4),
+                severity: rough ? 2 : 0,
+                tags: rough ? ["Headache", "Dizziness"] : [],
+                note: dayOffset == 15 ? "Headache in the afternoon after the morning dose." : ""
+            )
+            context.insert(entry)
+        }
+
         try? context.save()
         UserDefaults.standard.set(true, forKey: "hasCompletedOnboarding")
     }

@@ -117,6 +117,8 @@ struct TodayView: View {
             AsNeededSection(medications: activeMedications.filter(\.schedule.isAsNeeded)) { medication in
                 actions.logAsNeeded(medication, quantity: medication.schedule.times.first?.quantity ?? 1)
             }
+
+            TodayJournalCard(now: now, paywall: $paywall)
         }
         .scrollContentBackground(.hidden)
         .background(BrandBackground())

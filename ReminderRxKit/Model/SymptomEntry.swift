@@ -36,3 +36,24 @@ public final class SymptomEntry {
         set { tagsData = (try? JSONEncoder().encode(newValue)) ?? Data() }
     }
 }
+
+extension SymptomEntry {
+    /// Common side effects and symptoms offered as quick tags; people can add their own.
+    public static let commonTags = [
+        "Headache", "Nausea", "Dizziness", "Fatigue", "Drowsiness", "Insomnia",
+        "Upset stomach", "Anxiety", "Low mood", "Muscle aches", "Dry mouth", "Rash",
+    ]
+
+    public static let severityTitles = ["None", "Mild", "Moderate", "Severe"]
+
+    public static func moodEmoji(_ mood: Int) -> String {
+        ["😣", "🙁", "😐", "🙂", "😄"][min(max(mood, 1), 5) - 1]
+    }
+
+    public static func moodTitle(_ mood: Int) -> String {
+        ["Awful", "Not great", "Okay", "Good", "Great"][min(max(mood, 1), 5) - 1]
+    }
+
+    public var moodEmoji: String { Self.moodEmoji(mood) }
+    public var severityTitle: String { Self.severityTitles[min(max(severity, 0), 3)] }
+}

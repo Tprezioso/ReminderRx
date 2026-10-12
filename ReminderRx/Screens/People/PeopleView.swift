@@ -259,6 +259,16 @@ enum PersonFilter: Hashable {
         }
     }
 
+    /// Whose journal to show: one person's, or the device owner's (`nil`) for Everyone and Me,
+    /// since a journal mixing people wouldn't make sense.
+    var journalPersonID: UUID? {
+        if case .person(let id) = self { id } else { nil }
+    }
+
+    func includes(_ entry: SymptomEntry) -> Bool {
+        entry.person?.id == journalPersonID
+    }
+
     /// The report title for this filter.
     func title(people: [Person]) -> String {
         switch self {

@@ -34,6 +34,7 @@ struct HistoryView: View {
     @Environment(PurchaseManager.self) private var purchases
     @Query(sort: \Medication.name) private var allMedications: [Medication]
     @Query(sort: \Person.createdAt) private var people: [Person]
+    @Query(sort: \SymptomEntry.day, order: .reverse) private var journal: [SymptomEntry]
 
     private var medications: [Medication] { allMedications.filter { router.personFilter.includes($0) } }
     @Query(sort: \DoseLog.loggedAt, order: .reverse) private var logs: [DoseLog]
@@ -73,7 +74,11 @@ struct HistoryView: View {
             }
             #endif
             .sheet(isPresented: $isExporting) {
-                ReportExportView(medications: filteredMedications, title: reportTitle)
+                ReportExportView(
+                    medications: filteredMedications,
+                    journal: journal.filter { router.personFilter.includes($0) },
+                    title: reportTitle
+                )
             }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
@@ -182,6 +187,15 @@ struct HistoryView: View {
             }
 
             InsightsSection(medications: filteredMedications, days: range.rawValue, now: now, paywall: $paywall)
+
+            if purchases.isPlus {
+                let start = Calendar.current.date(byAdding: .day, value: -(range.rawValue - 1), to: Calendar.current.startOfDay(for: now)) ?? now
+                JournalHistorySection(
+                    entries: journal.filter { router.personFilter.includes($0) && $0.day >= start },
+                    start: start,
+                    end: now
+                )
+            }
 
             DoseLogSections(
                 medications: filteredMedications,

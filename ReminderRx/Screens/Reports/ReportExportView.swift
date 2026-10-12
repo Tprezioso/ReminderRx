@@ -29,6 +29,8 @@ struct ReportExportView: View {
 
     /// The medications to include (already filtered by person, if any).
     let medications: [Medication]
+    /// Journal entries for the same person; those in the period get their own pages.
+    let journal: [SymptomEntry]
     let title: String
 
     @Environment(\.dismiss) private var dismiss
@@ -93,7 +95,11 @@ struct ReportExportView: View {
         do {
             switch format {
             case .pdf:
-                file = try ReportPDFRenderer.render(summary)
+                let entries = journal.filter { $0.day >= summary.start }
+                file = try ReportPDFRenderer.render(
+                    summary,
+                    extraPages: JournalReportPages.pages(entries: entries, start: summary.start, end: summary.end)
+                )
             case .csv:
                 let url = URL.temporaryDirectory.appending(path: ReportPDFRenderer.fileName(for: summary, extension: "csv"))
                 try CSVExporter.csv(summary.records).write(to: url, atomically: true, encoding: .utf8)

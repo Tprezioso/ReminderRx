@@ -45,6 +45,7 @@
 		8635E511EE2AD2E0C3291F89 /* PurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0285B2C5874915C0E1D5A4F7 /* PurchaseManager.swift */; };
 		00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89607C812AFB5B84BC339B8B /* InsightsSection.swift */; };
 		5A1526944B3D5A2EE6616110 /* PeopleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE441B62B310B2CE1EA4258D /* PeopleView.swift */; };
+		8B7FFB804179805273F4FE01 /* JournalViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -132,6 +133,7 @@
 		E78D19E1B1876FFD0C442512 /* ReportPDFRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReportPDFRenderer.swift; sourceTree = "<group>"; };
 		89607C812AFB5B84BC339B8B /* InsightsSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InsightsSection.swift; sourceTree = "<group>"; };
 		AE441B62B310B2CE1EA4258D /* PeopleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeopleView.swift; sourceTree = "<group>"; };
+		324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalViews.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -297,6 +299,7 @@
 		559F59563074844E00F0EC6E /* Screens */ = {
 			isa = PBXGroup;
 			children = (
+				4AC66949E541630297B832F0 /* Journal */,
 				A3DFBA10C7CA18DCA4026E1A /* People */,
 				3BAAEB905BD4CDEDA6A1E515 /* Reports */,
 				E1340A43B2E01C3C79002961 /* Plus */,
@@ -378,6 +381,14 @@
 				AE441B62B310B2CE1EA4258D /* PeopleView.swift */,
 			);
 			path = People;
+			sourceTree = "<group>";
+		};
+		4AC66949E541630297B832F0 /* Journal */ = {
+			isa = PBXGroup;
+			children = (
+				324CECAD8D63A7C5CED4C4C7 /* JournalViews.swift */,
+			);
+			path = Journal;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -564,6 +575,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8B7FFB804179805273F4FE01 /* JournalViews.swift in Sources */,
 				5A1526944B3D5A2EE6616110 /* PeopleView.swift in Sources */,
 				00FB0FD1B54438D47694986E /* InsightsSection.swift in Sources */,
 				5680DA1D09451E60B43977D9 /* ReportExportView.swift in Sources */,
