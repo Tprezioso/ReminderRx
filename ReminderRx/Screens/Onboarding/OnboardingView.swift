@@ -20,7 +20,16 @@ struct OnboardingView: View {
     let onFinish: (NextStep) -> Void
 
     @Environment(NotificationService.self) private var notificationService
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
     @State private var page: Page
+
+    /// Short screens (landscape, including iPhone Duo's outer display) put the buttons beside
+    /// the page. `AnyLayout` keeps the current page when the device rotates or folds.
+    private var layout: AnyLayout {
+        verticalSizeClass == .compact
+            ? AnyLayout(HStackLayout(spacing: 0))
+            : AnyLayout(VStackLayout(spacing: 0))
+    }
 
     private var pages: [Page] {
         importedCount > 0 ? [.whatsNew, .notifications] : [.welcome, .features, .notifications, .firstMedication]
@@ -33,7 +42,7 @@ struct OnboardingView: View {
     }
 
     var body: some View {
-        VStack(spacing: 0) {
+        layout {
             TabView(selection: $page) {
                 ForEach(pages, id: \.self) { page in
                     pageContent(page)
@@ -45,6 +54,7 @@ struct OnboardingView: View {
             .indexViewStyle(.page(backgroundDisplayMode: .always))
 
             buttons
+                .frame(maxWidth: verticalSizeClass == .compact ? 240 : nil)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 16)
         }
@@ -157,21 +167,42 @@ private struct OnboardingPage<Hero: View>: View {
     let title: String
     let message: String
 
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+    private var isShort: Bool { verticalSizeClass == .compact }
+
     var body: some View {
-        VStack(spacing: 28) {
-            Spacer()
-            hero.frame(height: 200)
-            VStack(spacing: 12) {
-                Text(title)
-                    .font(.largeTitle.bold())
-                Text(message)
-                    .font(.body)
-                    .foregroundStyle(.secondary)
+        ViewThatFits(in: .vertical) {
+            VStack(spacing: 28) {
+                Spacer()
+                content
+                Spacer()
+                Spacer()
             }
-            .multilineTextAlignment(.center)
-            Spacer()
-            Spacer()
+            // Keeps the text clear of the page dots.
+            .padding(.bottom, 44)
+
+            ScrollView {
+                VStack(spacing: 28) { content }
+                    .padding(.top, 24)
+            }
+            .scrollIndicators(.hidden)
+            .contentMargins(.bottom, 56, for: .scrollContent)
         }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        hero
+            .scaleEffect(isShort ? 0.6 : 1)
+            .frame(height: isShort ? 120 : 200)
+        VStack(spacing: 12) {
+            Text(title)
+                .font(isShort ? .title.bold() : .largeTitle.bold())
+            Text(message)
+                .font(.body)
+                .foregroundStyle(.secondary)
+        }
+        .multilineTextAlignment(.center)
     }
 }
 

@@ -77,16 +77,18 @@ struct BrandBackground: View {
 
     var body: some View {
         let wash = AppTheme.current(themeRaw, isPlus: PlusStatus.isActive).wash
-        ZStack(alignment: .top) {
-            Color(.systemGroupedBackground)
-            LinearGradient(
-                colors: [wash[0].opacity(0.22), wash[1].opacity(0.10), .clear],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            .frame(height: 420)
-        }
-        .ignoresSafeArea()
+        // An overlay, so the wash's height can't size the background: in a ZStack it left a gap
+        // at the bottom of screens shorter than the wash, such as iPhones in landscape.
+        Color(.systemGroupedBackground)
+            .overlay(alignment: .top) {
+                LinearGradient(
+                    colors: [wash[0].opacity(0.22), wash[1].opacity(0.10), .clear],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .frame(height: 420)
+            }
+            .ignoresSafeArea()
     }
 }
 
