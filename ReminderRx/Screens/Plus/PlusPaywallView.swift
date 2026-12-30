@@ -117,7 +117,7 @@ struct PlusPaywallView: View {
 
             HStack(spacing: 20) {
                 Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                Link("Privacy Policy", destination: URL(string: "https://www.termsfeed.com/live/396af496-9914-4304-81ce-f6fc3acada1e")!)
+                Link("Privacy Policy", destination: URL(string: "https://tprezioso.github.io/ReminderRx/privacy-policy.html")!)
             }
             .font(.caption)
         }
