@@ -48,9 +48,12 @@ struct PlusPaywallView: View {
         }
         .onInAppPurchaseCompletion { _, result in
             await purchases.refresh()
-            if case .success(.success) = result, purchases.isPlus {
-                dismiss()
+            guard case .success(.success(let verification)) = result else { return }
+            // Handling completion here means StoreKit leaves finishing the transaction to us.
+            if case .verified(let transaction) = verification {
+                await transaction.finish()
             }
+            if purchases.isPlus { dismiss() }
         }
     }
 
@@ -107,7 +110,7 @@ struct PlusPaywallView: View {
             }
             .disabled(isRestoring)
 
-            Text("Subscriptions renew automatically until canceled in Settings. The yearly plan starts with a free trial for new subscribers. Family Sharing included.")
+            Text("Subscriptions renew automatically until canceled in Settings. The yearly plan starts with a one-week free trial for new subscribers, then renews at the yearly price shown above. Family Sharing included.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
