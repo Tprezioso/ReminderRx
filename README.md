@@ -2,7 +2,7 @@
 
 Script Tracker is a medication reminder and tracker for iPhone and iPad. It reminds you when a dose is due, keeps a history of what you've taken, and warns you before you run out.
 
-[Download on the App Store](https://apps.apple.com/app/id1613982292) · [Privacy Policy](https://www.termsfeed.com/live/396af496-9914-4304-81ce-f6fc3acada1e)
+[Download on the App Store](https://apps.apple.com/app/id1613982292) · [Privacy Policy](https://tprezioso.github.io/ReminderRx/privacy-policy.html)
 
 ## Support
 

@@ -69,4 +69,4 @@ If this policy changes, I'll post the new version here and update the date at th
 
 ## Contact
 
-Questions about privacy? Email tommyprezioso@gmail.com.
+Questions about privacy? Email [tommyprezioso@gmail.com](mailto:tommyprezioso@gmail.com).
