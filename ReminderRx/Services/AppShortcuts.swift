@@ -24,12 +24,12 @@ struct ReminderRxShortcuts: AppShortcutsProvider {
             systemImageName: "checkmark.circle.fill"
         )
         AppShortcut(
-            intent: MarkDoseTakenIntent(),
+            intent: LogMedicationIntent(),
             phrases: [
                 "I took \(\.$medication) in \(.applicationName)",
                 "Log \(\.$medication) in \(.applicationName)",
             ],
-            shortTitle: "Take Medication",
+            shortTitle: "Log Medication",
             systemImageName: "pills.fill"
         )
         AppShortcut(
